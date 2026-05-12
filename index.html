@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="Pesquisa acadêmica PUC Minas sobre arquitetura da escolha no consumo digital.">
+<title>Pesquisa — A Arquitetura da Escolha no Consumo Digital</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="app">
+
+  <!-- =================== TELA 1: LANDING =================== -->
+  <section class="screen active" id="screen-landing" data-screen="landing">
+    <div class="card card-center">
+      <div class="logo">PUC MINAS — CIÊNCIAS ECONÔMICAS</div>
+      <h1>A Arquitetura da Escolha<br>no Consumo Digital</h1>
+      <p class="subtitle">
+        Pesquisa acadêmica sobre como elementos visuais de lojas online influenciam a percepção do consumidor.
+      </p>
+      <div class="info">
+        <p>⏱️ Tempo estimado: <strong>3 a 5 minutos</strong></p>
+        <p>🔒 Participação <strong>anônima</strong> e voluntária</p>
+        <p>📋 Critério: maior de 18 anos e comprador online</p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-iniciar">PARTICIPAR DA PESQUISA</button>
+      <p class="footer">
+        Pesquisador: João Marco L. V. Mussi<br>
+        Orientador: Prof. Erich Vale
+      </p>
+    </div>
+  </section>
+
+  <!-- =================== TELA: JÁ PARTICIPOU =================== -->
+  <section class="screen" id="screen-ja-participou" data-screen="ja-participou">
+    <div class="card card-center">
+      <div class="icon-big">✅</div>
+      <h2>Você já participou desta pesquisa</h2>
+      <p class="subtitle">Cada pessoa pode responder apenas uma vez. Muito obrigado pelo seu interesse!</p>
+    </div>
+  </section>
+
+  <!-- =================== TELA 2: PERFIL DEMOGRÁFICO =================== -->
+  <section class="screen" id="screen-demografia" data-screen="demografia">
+    <div class="card">
+      <div class="progress">
+        <div class="progress-bar" style="width: 33%"></div>
+      </div>
+      <h2>Sobre você</h2>
+      <p class="subtitle subtitle-sm">Etapa 1 de 3 — perfil rápido</p>
+
+      <form id="form-demografia" class="form">
+
+        <fieldset class="question">
+          <legend>P1. Qual é a sua faixa etária?</legend>
+          <div class="radio-list" data-name="p1_idade">
+            <label class="option"><input type="radio" name="p1_idade" value="18 a 24 anos" required><span>18 a 24 anos</span></label>
+            <label class="option"><input type="radio" name="p1_idade" value="25 a 34 anos"><span>25 a 34 anos</span></label>
+            <label class="option"><input type="radio" name="p1_idade" value="35 a 44 anos"><span>35 a 44 anos</span></label>
+            <label class="option"><input type="radio" name="p1_idade" value="45 a 54 anos"><span>45 a 54 anos</span></label>
+            <label class="option"><input type="radio" name="p1_idade" value="55 anos ou mais"><span>55 anos ou mais</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>P2. Qual é o seu gênero?</legend>
+          <div class="radio-list" data-name="p2_genero">
+            <label class="option"><input type="radio" name="p2_genero" value="Masculino" required><span>Masculino</span></label>
+            <label class="option"><input type="radio" name="p2_genero" value="Feminino"><span>Feminino</span></label>
+            <label class="option"><input type="radio" name="p2_genero" value="Outro / Prefiro não informar"><span>Outro / Prefiro não informar</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>P3. Qual é o seu grau de escolaridade?</legend>
+          <div class="radio-list" data-name="p3_escolaridade">
+            <label class="option"><input type="radio" name="p3_escolaridade" value="Ensino Médio completo ou inferior" required><span>Ensino Médio completo ou inferior</span></label>
+            <label class="option"><input type="radio" name="p3_escolaridade" value="Ensino Superior incompleto (cursando)"><span>Ensino Superior incompleto (cursando)</span></label>
+            <label class="option"><input type="radio" name="p3_escolaridade" value="Ensino Superior completo"><span>Ensino Superior completo</span></label>
+            <label class="option"><input type="radio" name="p3_escolaridade" value="Pós-graduação"><span>Pós-graduação</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>P4. Com que frequência você realiza compras online?</legend>
+          <div class="radio-list" data-name="p4_frequencia">
+            <label class="option"><input type="radio" name="p4_frequencia" value="Raramente (menos de 1 vez por mês)" required><span>Raramente (menos de 1 vez por mês)</span></label>
+            <label class="option"><input type="radio" name="p4_frequencia" value="Ocasionalmente (1 a 2 vezes por mês)"><span>Ocasionalmente (1 a 2 vezes por mês)</span></label>
+            <label class="option"><input type="radio" name="p4_frequencia" value="Frequentemente (3 a 5 vezes por mês)"><span>Frequentemente (3 a 5 vezes por mês)</span></label>
+            <label class="option"><input type="radio" name="p4_frequencia" value="Muito frequentemente (mais de 5 vezes por mês)"><span>Muito frequentemente (mais de 5 vezes por mês)</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>P5. Qual dispositivo você mais utiliza para compras online?</legend>
+          <div class="radio-list" data-name="p5_dispositivo">
+            <label class="option"><input type="radio" name="p5_dispositivo" value="Celular (smartphone)" required><span>Celular (smartphone)</span></label>
+            <label class="option"><input type="radio" name="p5_dispositivo" value="Computador (desktop/notebook)"><span>Computador (desktop/notebook)</span></label>
+            <label class="option"><input type="radio" name="p5_dispositivo" value="Tablet"><span>Tablet</span></label>
+            <label class="option"><input type="radio" name="p5_dispositivo" value="Mais de um igualmente"><span>Mais de um igualmente</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block">PRÓXIMO</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =================== TELA 3: CENÁRIO =================== -->
+  <section class="screen" id="screen-cenario" data-screen="cenario">
+    <div class="card">
+      <div class="progress">
+        <div class="progress-bar" style="width: 66%"></div>
+      </div>
+      <h2>Imagine a seguinte situação</h2>
+      <p class="instrucao">
+        Imagine que você está navegando pela internet e encontra a seguinte página de produto em uma loja online. Observe a imagem com atenção e responda às perguntas com base na sua reação espontânea.
+      </p>
+
+      <div class="image-wrap">
+        <img id="img-cenario" alt="Página de produto" src="">
+      </div>
+
+      <form id="form-cenario" class="form">
+
+        <fieldset class="question">
+          <legend>P6. Qual a probabilidade de você comprar este produto nas condições apresentadas?</legend>
+          <div class="likert" data-name="p6_intencao_compra">
+            <span class="likert-end likert-end-left">Muito improvável</span>
+            <div class="likert-options">
+              <label class="likert-opt"><input type="radio" name="p6_intencao_compra" value="1" required><span>1</span></label>
+              <label class="likert-opt"><input type="radio" name="p6_intencao_compra" value="2"><span>2</span></label>
+              <label class="likert-opt"><input type="radio" name="p6_intencao_compra" value="3"><span>3</span></label>
+              <label class="likert-opt"><input type="radio" name="p6_intencao_compra" value="4"><span>4</span></label>
+              <label class="likert-opt"><input type="radio" name="p6_intencao_compra" value="5"><span>5</span></label>
+            </div>
+            <span class="likert-end likert-end-right">Muito provável</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend>P7. O preço cobrado por este produto parece justo?</legend>
+          <div class="likert" data-name="p7_preco_justo">
+            <span class="likert-end likert-end-left">Nada justo</span>
+            <div class="likert-options">
+              <label class="likert-opt"><input type="radio" name="p7_preco_justo" value="1" required><span>1</span></label>
+              <label class="likert-opt"><input type="radio" name="p7_preco_justo" value="2"><span>2</span></label>
+              <label class="likert-opt"><input type="radio" name="p7_preco_justo" value="3"><span>3</span></label>
+              <label class="likert-opt"><input type="radio" name="p7_preco_justo" value="4"><span>4</span></label>
+              <label class="likert-opt"><input type="radio" name="p7_preco_justo" value="5"><span>5</span></label>
+            </div>
+            <span class="likert-end likert-end-right">Muito justo</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend id="legend-p8"><!-- preenchido por JS --></legend>
+          <div class="likert" data-name="p8_percepcao_especifica">
+            <span class="likert-end likert-end-left">Discordo totalmente</span>
+            <div class="likert-options">
+              <label class="likert-opt"><input type="radio" name="p8_percepcao_especifica" value="1" required><span>1</span></label>
+              <label class="likert-opt"><input type="radio" name="p8_percepcao_especifica" value="2"><span>2</span></label>
+              <label class="likert-opt"><input type="radio" name="p8_percepcao_especifica" value="3"><span>3</span></label>
+              <label class="likert-opt"><input type="radio" name="p8_percepcao_especifica" value="4"><span>4</span></label>
+              <label class="likert-opt"><input type="radio" name="p8_percepcao_especifica" value="5"><span>5</span></label>
+            </div>
+            <span class="likert-end likert-end-right">Concordo totalmente</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend id="legend-p9"><!-- preenchido por JS --></legend>
+          <div class="radio-list" id="p9-options" data-name="p9_checagem_manipulacao">
+            <!-- preenchido por JS conforme o cenário -->
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block">PRÓXIMO</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =================== TELA 4: PERCEPÇÃO GERAL =================== -->
+  <section class="screen" id="screen-percepcao" data-screen="percepcao">
+    <div class="card">
+      <div class="progress">
+        <div class="progress-bar" style="width: 100%"></div>
+      </div>
+      <h2>Última pergunta</h2>
+      <p class="subtitle subtitle-sm">Etapa 3 de 3 — percepção geral</p>
+
+      <form id="form-percepcao" class="form">
+        <fieldset class="question">
+          <legend>P10. Você acredita que elementos visuais de páginas de compra (como avisos de urgência, avaliações ou descontos) influenciam suas decisões de compra no dia a dia?</legend>
+          <div class="likert" data-name="p10_influencia_geral">
+            <span class="likert-end likert-end-left">Nunca</span>
+            <div class="likert-options">
+              <label class="likert-opt"><input type="radio" name="p10_influencia_geral" value="1" required><span>1</span></label>
+              <label class="likert-opt"><input type="radio" name="p10_influencia_geral" value="2"><span>2</span></label>
+              <label class="likert-opt"><input type="radio" name="p10_influencia_geral" value="3"><span>3</span></label>
+              <label class="likert-opt"><input type="radio" name="p10_influencia_geral" value="4"><span>4</span></label>
+              <label class="likert-opt"><input type="radio" name="p10_influencia_geral" value="5"><span>5</span></label>
+            </div>
+            <span class="likert-end likert-end-right">Sempre</span>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-enviar">ENVIAR RESPOSTAS</button>
+        <p class="hint" id="enviar-hint"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =================== TELA 5: AGRADECIMENTO =================== -->
+  <section class="screen" id="screen-obrigado" data-screen="obrigado">
+    <div class="card card-center">
+      <div class="icon-big">🎉</div>
+      <h2>Obrigado pela participação!</h2>
+      <p class="subtitle">Suas respostas foram registradas com sucesso e contribuirão diretamente para a pesquisa.</p>
+      <p class="footer">
+        Pesquisador: João Marco L. V. Mussi<br>
+        Orientador: Prof. Erich Vale<br>
+        PUC Minas — Ciências Econômicas
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

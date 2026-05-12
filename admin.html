@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Pesquisa TCC</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .app { max-width: 900px; }
+  body { padding: 24px 12px; }
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <section class="screen active" id="screen-login">
+    <div class="card">
+      <h2>Painel do pesquisador</h2>
+      <p class="subtitle subtitle-sm">Exporta respostas armazenadas neste navegador. Útil para pré-teste e backup.</p>
+      <input type="password" class="input-text" id="senha" placeholder="Senha de acesso" autocomplete="off">
+      <button class="btn btn-primary btn-block" id="btn-login">ENTRAR</button>
+      <p class="hint" id="login-hint"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-painel">
+    <div class="card">
+      <h2>Respostas coletadas</h2>
+      <p class="subtitle subtitle-sm">Armazenadas no <code>localStorage</code> deste navegador. Lembre-se: este painel mostra apenas o que foi coletado <em>neste dispositivo</em>. Os dados reais ficam no Formspree.</p>
+
+      <div class="admin-stats" id="stats"></div>
+
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="btn-csv">Baixar CSV</button>
+        <button class="btn btn-secondary" id="btn-json">Baixar JSON</button>
+        <button class="btn btn-danger" id="btn-limpar">Apagar respostas locais</button>
+        <button class="btn btn-secondary" id="btn-reset-bloco">Resetar bloco de aleatorização</button>
+        <button class="btn btn-secondary" id="btn-reset-participou">Liberar participação neste navegador</button>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="tabela">
+          <thead><tr id="thead-row"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="hint" id="painel-hint"></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* Senha simples client-side. Troque o valor de SENHA_HASH abaixo.
+     Para gerar uma nova hash, abra o console do navegador e rode:
+        await (async s => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); })("MINHA_SENHA")
+     Cole o resultado em SENHA_HASH.
+
+     IMPORTANTE: isso é uma trava cosmética — quem souber inspecionar o
+     código tem acesso aos dados locais. Para um TCC isso é suficiente. */
+
+  // SHA-256 de "puc-minas-2025" (padrão — TROQUE antes de publicar)
+  const SENHA_HASH = "33cc2a140093ba8d9a29bb74899c344d180e605d3859362178e949da9f82218c";
+
+  const STORAGE_RESP = "pesquisa_tcc_arquitetura_escolha__respostas_v1";
+  const STORAGE_PART = "pesquisa_tcc_arquitetura_escolha__participou_v1";
+  const STORAGE_BLOCO = "pesquisa_tcc_arquitetura_escolha__bloco_v1";
+
+  const CAMPOS = [
+    "id","timestamp","cenario","p1_idade","p2_genero","p3_escolaridade",
+    "p4_frequencia","p5_dispositivo","p6_intencao_compra","p7_preco_justo",
+    "p8_percepcao_especifica","p9_checagem_manipulacao","p10_influencia_geral",
+    "fingerprint"
+  ];
+
+  async function sha256(s) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+
+  function carregarRespostas() {
+    return JSON.parse(localStorage.getItem(STORAGE_RESP) || "[]");
+  }
+
+  function renderTudo() {
+    const respostas = carregarRespostas();
+
+    // Stats por cenário
+    const stats = { A: 0, B: 0, C: 0, D: 0 };
+    respostas.forEach(r => { if (stats[r.cenario] !== undefined) stats[r.cenario]++; });
+    const statsEl = document.getElementById("stats");
+    statsEl.innerHTML = `
+      <div class="admin-stat"><div class="stat-label">Cenário A</div><div class="stat-value">${stats.A}</div></div>
+      <div class="admin-stat"><div class="stat-label">Cenário B</div><div class="stat-value">${stats.B}</div></div>
+      <div class="admin-stat"><div class="stat-label">Cenário C</div><div class="stat-value">${stats.C}</div></div>
+      <div class="admin-stat"><div class="stat-label">Cenário D</div><div class="stat-value">${stats.D}</div></div>
+    `;
+    const totalEl = document.createElement("div");
+    totalEl.className = "admin-stat";
+    totalEl.style.gridColumn = "1 / -1";
+    totalEl.innerHTML = `<div class="stat-label">Total geral</div><div class="stat-value">${respostas.length}</div>`;
+    statsEl.appendChild(totalEl);
+
+    // Tabela
+    const thead = document.getElementById("thead-row");
+    const tbody = document.getElementById("tbody");
+    thead.innerHTML = CAMPOS.map(c => `<th>${c}</th>`).join("");
+    tbody.innerHTML = respostas.map(r => {
+      return "<tr>" + CAMPOS.map(c => {
+        const v = (r[c] === null || r[c] === undefined) ? "" : String(r[c]);
+        return `<td>${v.replace(/[&<>]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]))}</td>`;
+      }).join("") + "</tr>";
+    }).join("");
+  }
+
+  function escaparCSV(v) {
+    if (v === null || v === undefined) return "";
+    const s = String(v);
+    if (/[",\n;]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function baixar(nome, conteudo, mime) {
+    const blob = new Blob([conteudo], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nome;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function baixarCSV() {
+    const respostas = carregarRespostas();
+    const linhas = [CAMPOS.join(",")];
+    respostas.forEach(r => {
+      linhas.push(CAMPOS.map(c => escaparCSV(r[c])).join(","));
+    });
+    // BOM pra Excel reconhecer UTF-8
+    baixar(`respostas_${new Date().toISOString().slice(0,10)}.csv`, "﻿" + linhas.join("\n"), "text/csv;charset=utf-8");
+  }
+
+  function baixarJSON() {
+    const respostas = carregarRespostas();
+    baixar(`respostas_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(respostas, null, 2), "application/json");
+  }
+
+  document.getElementById("btn-login").addEventListener("click", async () => {
+    const senha = document.getElementById("senha").value;
+    const hint = document.getElementById("login-hint");
+    const h = await sha256(senha);
+    if (h === SENHA_HASH) {
+      document.getElementById("screen-login").classList.remove("active");
+      document.getElementById("screen-painel").classList.add("active");
+      renderTudo();
+    } else {
+      hint.textContent = "Senha incorreta.";
+      hint.classList.add("error");
+    }
+  });
+
+  document.getElementById("senha").addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("btn-login").click();
+  });
+
+  document.getElementById("btn-csv").addEventListener("click", baixarCSV);
+  document.getElementById("btn-json").addEventListener("click", baixarJSON);
+  document.getElementById("btn-limpar").addEventListener("click", () => {
+    if (confirm("Apagar TODAS as respostas locais deste navegador? Esta ação não pode ser desfeita.")) {
+      localStorage.removeItem(STORAGE_RESP);
+      renderTudo();
+    }
+  });
+  document.getElementById("btn-reset-bloco").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_BLOCO);
+    document.getElementById("painel-hint").textContent = "Bloco de aleatorização resetado.";
+  });
+  document.getElementById("btn-reset-participou").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_PART);
+    document.getElementById("painel-hint").textContent = "Participação liberada neste navegador (você pode testar de novo).";
+  });
+</script>
+
+</body>
+</html>
