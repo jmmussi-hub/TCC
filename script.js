@@ -7,9 +7,8 @@
 /* ---------- 1. CONFIGURAÇÃO ---------- */
 
 const CONFIG = {
-  // Cole aqui o endpoint do Formspree (ex: "https://formspree.io/f/abcd1234").
-  // Enquanto vazio, as respostas ficam salvas só no localStorage do navegador.
-  formspreeEndpoint: "",
+  // Endpoint do Formspree onde as respostas são enviadas.
+  formspreeEndpoint: "https://formspree.io/f/xrejjebl",
 
   // Chaves de localStorage
   storageKeyParticipou: "pesquisa_tcc_arquitetura_escolha__participou_v1",
